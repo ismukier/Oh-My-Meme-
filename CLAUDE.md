@@ -49,7 +49,7 @@ Sticker coordinates are stored as **percentages** (0–100) of canvas dimensions
 
 ### AI caption generation
 
-`generateMagicCaptions` sends the current canvas image as a base64 inline data part to `gemini-3-flash-preview` with a structured JSON response schema requesting an array of 5 strings. The result populates the suggestions list below the controls panel.
+`generateMagicCaptions` sends the original `image` state (the raw upload or template, base64-encoded) as an inline data part to `gemini-3-flash-preview` with a structured JSON response schema requesting an array of 5 strings — it reads `image` directly, not `canvasRef`, so applied filters, text, stickers, and the watermark are never visible to Gemini. The result populates the suggestions list below the controls panel.
 
 ### Fonts
 
