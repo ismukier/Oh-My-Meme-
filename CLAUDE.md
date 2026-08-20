@@ -26,7 +26,7 @@ The entire application is a **single React component** (`src/App.tsx`, ~1300 lin
 
 - **React 19** with all state in `useState` hooks inside `App`
 - **Vite 6** + **TailwindCSS v4** (via `@tailwindcss/vite` plugin — no `tailwind.config.js` needed; theme tokens defined in `src/index.css` with `@theme {}`)
-- **`@google/genai`** SDK called directly from the browser via `ai.models.generateContent`
+- **`@google/genai`** SDK called directly from the browser via `ai.models.generateContent`. The `GoogleGenAI` client is instantiated inline in the component body (not memoized), so it is recreated on every render — harmless here since the constructor is cheap, but don't assume it's a stable reference
 - **`motion/react`** (Framer Motion v12) for animations
 - **HTML5 Canvas** for all meme rendering — text, filters, stickers, and watermark are drawn onto `<canvas>` in a single `useEffect` that re-runs on every relevant state change
 
@@ -61,3 +61,4 @@ Google Fonts are loaded in `src/index.css` (Inter, Oswald, Bangers, Permanent Ma
 - **Tailwind v4 syntax**: use `@layer`, `@theme`, and utility classes directly — no separate config file
 - **Canvas is the source of truth for the meme**: the visible `<canvas>` element is what gets downloaded; the React state drives the canvas, not a separate preview
 - **Path alias `@/`** resolves to the repo root (set in both `vite.config.ts` and `tsconfig.json`)
+- **`express`/`dotenv` in `package.json` are unused**: no server file exists in the repo (likely leftover from the project template) — don't assume there's a backend to wire into
